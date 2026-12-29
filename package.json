@@ -1,0 +1,26 @@
+{
+  "name": "@cybom/citewake",
+  "version": "1.0.0",
+  "description": "Audit quotes, changed sources and numeric discrepancies in LLM answers. Offline workspace and CLI.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "cybom",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cybom/citewake.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "test:browser": "node scripts/browser.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "citewake/v1",
+  "title": "The last ferry home",
+  "question": "When does the last ferry leave North Pier and how much is an adult ticket?",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Summer timetable",
+      "text": "North Bay Ferry · Summer timetable\n\nNight ferries depart from North Pier every 30 minutes.\nThe last ferry leaves North Pier at 23:40.\nPlease reach the gate 5 minutes before departure.\nThe captain may suspend crossings in heavy fog.",
+      "previous": "North Bay Ferry · Summer timetable\n\nNight ferries depart from North Pier every 20 minutes.\nThe last ferry leaves North Pier at 23:40.\nPlease reach the gate 5 minutes before departure.\nThe captain may suspend crossings in heavy fog."
+    },
+    {
+      "id": "S2",
+      "title": "Passenger handbook",
+      "text": "Passenger handbook\n\nFolding bicycles travel free of charge.\nThe outdoor deck has wheelchair access.\nElectric scooters are not permitted on board.\nA drinking water station is available on board."
+    },
+    {
+      "id": "S3",
+      "title": "Tickets & fares",
+      "text": "Tickets & fares\n\nA single adult ticket costs $12.\nOne child under six travels free with a paying adult.\nPaper tickets are available in the terminal."
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Night ferries run every 20 minutes.",
+      "source": "S1",
+      "quote": "Night ferries depart from North Pier every 20 minutes."
+    },
+    {
+      "claim": "The last ferry leaves North Pier at 23:40.",
+      "source": "S1",
+      "quote": "The last ferry leaves North Pier at 23:40."
+    },
+    {
+      "claim": "An adult ticket costs $18.",
+      "source": "S3",
+      "quote": "A single adult ticket costs $12."
+    },
+    {
+      "claim": "Electric scooters are permitted on board.",
+      "source": "S2",
+      "quote": "Electric scooters are not permitted on board."
+    },
+    {
+      "claim": "Folding bicycles travel free.",
+      "source": "S1",
+      "quote": "Folding bicycles travel free of charge."
+    },
+    {
+      "claim": "Passengers can buy paper tickets in the terminal.",
+      "source": "S3",
+      "quote": "Paper tickets are available in the terminal."
+    }
+  ]
+}

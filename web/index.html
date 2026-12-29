@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Check direct quotations, source changes, numbers and negation in LLM answers. Everything stays in this browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; connect-src 'none'; form-action 'none'">
+  <title>Citewake — Evidence notebook</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230b524b'/%3E%3Cpath d='M7 19Q7 9 16 8L12 15H16V23H7ZM20 19Q20 9 29 8L25 15H29V23H20Z' fill='white'/%3E%3C/svg%3E">
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a class="brand" href="https://github.com/cybom/citewake" target="_blank" rel="noreferrer">
+      <svg aria-hidden="true" viewBox="0 0 44 40"><g fill="currentColor"><path d="M4 20C4 11 10 5 20 4L14 14H20V25H4ZM24 20C24 11 30 5 40 4L34 14H40V25H24Z"/><path d="M2 31Q11 27 21 31T42 31V35Q31 39 21 35T2 35Z"/></g></svg>
+      Citewake
+    </a>
+    <span class="brand-sub" data-copy="Evidence notebook|证据笔记"></span>
+    <div class="push"></div>
+    <button type="button" class="text" id="guide" data-copy="How it works|使用说明"></button>
+    <button type="button" class="text" id="language">中文</button>
+    <span class="divide"></span>
+    <button type="button" id="open" data-icon="folder" data-copy="Open|打开"></button>
+    <button type="button" class="main" id="new" data-icon="plus" data-copy="New audit|新建核对"></button>
+  </div></header>
+  <main class="wrap">
+    <section class="cover">
+      <div class="heading">
+        <div class="eyeline"><span class="signal"></span><span id="mode"></span></div>
+        <div class="title-row"><h1 id="title"></h1><button class="text square" id="rename" data-icon="pen" data-label="Rename notebook|修改标题"></button></div>
+        <p id="summary" aria-live="polite"></p>
+      </div>
+      <svg class="coast" viewBox="0 0 440 150" fill="none" aria-hidden="true">
+        <defs>
+          <pattern id="foam" width="36" height="6" patternUnits="userSpaceOnUse">
+            <path d="M0 1h24m5 0h4M8 4h14m3 0h11" stroke="#577a6d" opacity=".65" stroke-width=".8"/>
+          </pattern>
+          <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+            <path d="M0 0V4" stroke="#315f54" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <circle cx="316" cy="60" r="39" fill="#efb360"/>
+        <g stroke="#255847" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M8 107h420M28 112h367M58 122h146M271 132h101M15 117h71M131 128h68M320 119h112M81 137h37m14 0h51m125-7h65m29-15h15" opacity=".65"/>
+          <path d="M20 111h400l-30 9-29 10-111 10-62-8H84Z" stroke="none" fill="url(#foam)"/>
+          <path d="M175 110l27-12 24-3 18-10 12 2 17-7 28 13 32 3 19 10 39 5Z" fill="#e5ebdd"/>
+          <path d="M185 110l34-10 14-1 11-10 9 5 20-8 12 9 35 3 24 10 33 3Z" fill="url(#shade)"/>
+          <path d="M252 88l5-47h14l5 47Z" stroke-width="1.7" fill="#fffcf3"/>
+          <path d="M266 42l1 46h9l-5-46Z" stroke="none" fill="url(#shade)"/>
+          <path d="M256 51h16l1 9h-18Z" fill="#d1764e"/>
+          <path d="M254 36h20v6h-20zM257 36V24h14v12Z" fill="#f9efca"/>
+          <path d="M254 24l10-7 10 7ZM257 88v-7a3 3 0 0 1 6 0v7ZM260 67h2v5h-2z" fill="#184a40"/>
+          <path d="M264 13v4m-4 8v10m8-10v10m-16 2h23m-22 3h22M260 45v3"/>
+          <path d="M228 91V78l10-7 13 6v11ZM277 88V77l9-5 12 7v14Z" fill="#f9f6e8"/>
+          <path d="M226 78l12-9 14 8h-18l-6 3Zm49 0 10-8 15 8Z" fill="#305b4b"/>
+          <path d="M236 86v-4m6 0v3m39-3v4m7 0v-4M309 97l11-8m-103 11 8-8m-3 12 10-6m63 3 15 2"/>
+          <path d="M37 99h99l-15 11H53ZM52 98v-9h56l14 9ZM61 88v-7h38l6 7ZM72 81v-7h6v7Z" fill="#f9f6e8"/>
+          <path d="M45 105h84l-9 5H54ZM57 92h54v3H57ZM68 84h27v1H68Z" fill="#245748"/>
+          <path d="M90 80V66l10 3-10 3m63 34h19m-22 5h-12m62-75q6-6 11 0 4-7 11-6M155 54q6-3 10 2 4-6 10-4m14-29q4-2 7 2 3-5 7-4" stroke-width="1.5"/>
+          <path d="M95 39h58m-10-3h28M40 60h75m0 0h15m207 2h80m-30 5h32m-222 0h35m82-28h52m7 0h11m-20 43h47" stroke-width=".7" opacity=".68"/>
+          <path d="M257 25L110 49l147-18Z" fill="#f5ce7a" stroke="none" opacity=".45"/>
+        </g>
+      </svg>
+      <div class="cover-buttons">
+        <button id="undo" class="text square" data-icon="undo" data-label="Undo last edit|撤销上次编辑" disabled></button>
+        <button id="export" data-copy="Export|导出" data-icon="export"></button>
+      </div>
+    </section>
+    <div class="shelf">
+      <section class="stack panel" aria-label="Notebook">
+        <div class="tabs">
+          <button class="text" id="claims-tab"></button><button class="text" id="sources-tab"></button>
+          <button class="text square push" id="add" data-icon="plus" data-label="Add item|新增条目"></button>
+        </div>
+        <div class="filters" id="filters">
+          <button id="all" class="chip"></button><button id="issues" class="chip"></button>
+          <button id="search-toggle" class="text square push" data-icon="search" data-label="Find a claim|查找结论"></button>
+        </div>
+        <div id="search-box" hidden><input id="search" type="search" aria-label="Find a claim" autocomplete="off"></div>
+        <div id="list"></div>
+        <div class="stack-actions">
+          <button id="answer" class="text" data-copy="Paste answer|粘贴回答" data-icon="clipboard"></button>
+          <button id="prompt" class="text" data-copy="Build prompt|生成提示词" data-icon="spark"></button>
+        </div>
+      </section>
+      <section id="evidence" class="panel" aria-label="Evidence"></section>
+    </div>
+    <footer>
+      <span class="local" data-icon="lock" data-copy="Processed in this tab. Export a notebook to keep your edits.|仅在当前标签页处理。请导出笔记以保留更改。"></span>
+      <button class="text" id="sample" data-copy="Load example|打开示例"></button>
+      <button class="text mobile-help" id="mobile-guide" data-copy="Help|帮助"></button>
+      <a href="https://github.com/cybom/citewake" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="form">
+      <div class="dialog-top"><h2 id="dialog-title"></h2><button type="button" class="text square" id="close" data-icon="x" data-label="Close|关闭"></button></div>
+      <div id="fields"></div>
+      <div id="error" role="alert"></div>
+      <div class="dialog-actions" id="controls"></div>
+    </form>
+  </dialog>
+  <div class="toast" role="status" hidden id="toast"></div>
+  <script>/*SCRIPT*/</script>
+</body>
+</html>
